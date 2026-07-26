@@ -18,7 +18,9 @@ export default function ManageUsersPage() {
   const [busy, setBusy] = useState(false);
 
   const load = () => api.get("/users").then(setUsers).catch(() => setUsers([]));
-  useEffect(load, []);
+  useEffect(() => {
+    load();
+  }, []);
 
   async function handleRoleChange(id, role) {
     try {

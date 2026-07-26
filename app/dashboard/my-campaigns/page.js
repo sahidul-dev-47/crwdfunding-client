@@ -28,7 +28,11 @@ export default function MyCampaignsPage() {
     api.get(`/campaigns/creator/${encodeURIComponent(user.email)}`).then(setCampaigns).catch(() => setCampaigns([]));
   };
 
-  useEffect(load, [user?.email]);
+  /* eslint-disable react-hooks/exhaustive-deps -- load closes over user.email, already listed */
+  useEffect(() => {
+    load();
+  }, [user?.email]);
+  /* eslint-enable react-hooks/exhaustive-deps */
 
   async function handleUpdate(e) {
     e.preventDefault();

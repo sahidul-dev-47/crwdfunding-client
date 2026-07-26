@@ -19,7 +19,9 @@ export default function ManageCampaignsPage() {
   const [busy, setBusy] = useState(false);
 
   const load = () => api.get("/campaigns").then(setCampaigns).catch(() => setCampaigns([]));
-  useEffect(load, []);
+  useEffect(() => {
+    load();
+  }, []);
 
   async function handleDelete() {
     setBusy(true);

@@ -45,10 +45,10 @@ export function BlueprintArt({ variant = "gear", className = "" }) {
       <circle cx="160" cy="160" r="14" stroke={brass} strokeWidth="2" />
       {Array.from({ length: 10 }).map((_, i) => {
         const angle = (i / 10) * Math.PI * 2;
-        const x1 = 160 + Math.cos(angle) * 58;
-        const y1 = 160 + Math.sin(angle) * 58;
-        const x2 = 160 + Math.cos(angle) * 74;
-        const y2 = 160 + Math.sin(angle) * 74;
+        const x1 = (160 + Math.cos(angle) * 58).toFixed(2);
+        const y1 = (160 + Math.sin(angle) * 58).toFixed(2);
+        const x2 = (160 + Math.cos(angle) * 74).toFixed(2);
+        const y2 = (160 + Math.sin(angle) * 74).toFixed(2);
         return <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} stroke={stroke} strokeWidth="3" />;
       })}
       <line x1="60" y1="160" x2="102" y2="160" stroke={dim} strokeWidth="1.5" />

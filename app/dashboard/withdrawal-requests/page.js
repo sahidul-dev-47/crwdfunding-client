@@ -15,7 +15,9 @@ export default function WithdrawalRequestsPage() {
   const [actingId, setActingId] = useState(null);
 
   const load = () => api.get("/withdrawals/pending").then(setRows).catch(() => setRows([]));
-  useEffect(load, []);
+  useEffect(() => {
+    load();
+  }, []);
 
   async function handleApprove(id) {
     setActingId(id);

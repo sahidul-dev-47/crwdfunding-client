@@ -15,7 +15,9 @@ export default function ReportsPage() {
   const [actingId, setActingId] = useState(null);
 
   const load = () => api.get("/reports").then(setReports).catch(() => setReports([]));
-  useEffect(load, []);
+  useEffect(() => {
+    load();
+  }, []);
 
   async function handleSuspend(report) {
     setActingId(report._id);

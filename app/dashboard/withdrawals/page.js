@@ -27,7 +27,11 @@ export default function WithdrawalsPage() {
     api.get(`/withdrawals/creator/summary/${encodeURIComponent(user.email)}`).then(setSummary).catch(() => setSummary({}));
   };
 
-  useEffect(load, [user?.email]);
+  /* eslint-disable react-hooks/exhaustive-deps -- load closes over user.email, already listed */
+  useEffect(() => {
+    load();
+  }, [user?.email]);
+  /* eslint-enable react-hooks/exhaustive-deps */
 
   const creditsNum = Number(credits) || 0;
   const dollarAmount = creditsNum / CREDITS_PER_DOLLAR;

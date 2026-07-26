@@ -26,7 +26,11 @@ export default function ContributionsReviewPage() {
       .catch(() => setRows([]));
   };
 
-  useEffect(load, [user?.email]);
+  /* eslint-disable react-hooks/exhaustive-deps -- load closes over user.email, already listed */
+  useEffect(() => {
+    load();
+  }, [user?.email]);
+  /* eslint-enable react-hooks/exhaustive-deps */
 
   async function handleDecision(id, decision) {
     setActingId(id);

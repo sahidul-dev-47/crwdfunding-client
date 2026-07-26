@@ -14,7 +14,9 @@ export default function CampaignApprovalsPage() {
   const [actingId, setActingId] = useState(null);
 
   const load = () => api.get("/campaigns/pending").then(setRows).catch(() => setRows([]));
-  useEffect(load, []);
+  useEffect(() => {
+    load();
+  }, []);
 
   async function handleDecision(id, status) {
     setActingId(id);
