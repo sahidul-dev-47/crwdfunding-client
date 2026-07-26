@@ -6,8 +6,8 @@ A full-stack MERN crowdfunding platform where creators launch campaigns and supp
 **Client Repo:** https://github.com/sahidul-dev-47/crwdfunding-client
 **Server Repo:** https://github.com/sahidul-dev-47/[YOUR-SERVER-REPO-NAME]
 
-**Admin Email:** `[YOUR-ADMIN-EMAIL]`
-**Admin Password:** `[YOUR-ADMIN-PASSWORD]`
+**Admin Email:** `[admin@gmail.com]`
+**Admin Password:** `[admin12]`
 
 ---
 
