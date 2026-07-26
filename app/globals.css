@@ -1,0 +1,130 @@
+@import "tailwindcss";
+@import "@fontsource/bricolage-grotesque/500.css";
+@import "@fontsource/bricolage-grotesque/600.css";
+@import "@fontsource/bricolage-grotesque/700.css";
+@import "@fontsource/bricolage-grotesque/800.css";
+@import "@fontsource/ibm-plex-sans/400.css";
+@import "@fontsource/ibm-plex-sans/500.css";
+@import "@fontsource/ibm-plex-sans/600.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+
+/*
+  ── Foundry design system ──────────────────────────────────────────
+  Concept: crowdfunding as a workshop where ideas get forged into
+  reality. Warm paper backgrounds, an ink-dark counterpart, an ember
+  accent for action, ledger-green for funded/success states, and a
+  brass tone reserved for numbers — credits, raised amounts, dates.
+*/
+@theme {
+  --color-paper: #eef1ec;
+  --color-paper-dim: #e3e7df;
+  --color-paper-line: rgba(23, 25, 27, 0.12);
+
+  --color-ink: #17191b;
+  --color-ink-soft: #24272a;
+  --color-ink-line: rgba(238, 241, 236, 0.14);
+
+  --color-ember: #e85d2c;
+  --color-ember-dim: #c94e22;
+  --color-ember-soft: #fbe4d8;
+
+  --color-ledger: #2f6f4e;
+  --color-ledger-dim: #1f4e36;
+  --color-ledger-soft: #dfebe3;
+
+  --color-brass: #b08d57;
+  --color-brass-soft: #f0e7d6;
+
+  --color-danger: #b23a2e;
+  --color-danger-soft: #f6dfdb;
+
+  --font-display: "Bricolage Grotesque", "Segoe UI", sans-serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", sans-serif;
+  --font-data: "IBM Plex Mono", "SFMono-Regular", monospace;
+
+  --radius-card: 14px;
+  --radius-control: 8px;
+  --radius-pill: 999px;
+}
+
+:root {
+  color-scheme: light;
+}
+
+* {
+  border-color: var(--color-paper-line);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-ember);
+  color: var(--color-paper);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-ember);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ── Reusable primitives that don't belong to one component ───────── */
+
+@layer components {
+  .eyebrow {
+    font-family: var(--font-data);
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-brass);
+  }
+
+  .hairline {
+    height: 1px;
+    background: var(--color-paper-line);
+  }
+
+  .hairline-dark {
+    height: 1px;
+    background: var(--color-ink-line);
+  }
+
+  .stat-figure {
+    font-family: var(--font-data);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .container-foundry {
+    width: 100%;
+    max-width: 78rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  @media (min-width: 768px) {
+    .container-foundry {
+      padding-inline: 2rem;
+    }
+  }
+}
